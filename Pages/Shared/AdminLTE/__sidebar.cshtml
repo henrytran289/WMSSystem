@@ -149,6 +149,11 @@
                                 <p>Purchase Order Items</p>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a asp-page="/PurchaseOrdersReal/PurchaseOrderListReal" class="nav-link @(currentPageFolderName.Equals("PurchaseOrders") ? "active" : "")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Purchase Orders</p>
+                            </a>
                     </ul>
                 </li>
                 <li class="nav-item @(ViewData["Module"]?.ToString() == "Inventory" ? "menu-open" : "")">

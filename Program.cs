@@ -85,6 +85,7 @@ builder.Services
 builder.Services
     .AddSession();
 
+builder.Services.AddHttpClient();
 
 var app = builder.Build();
 
