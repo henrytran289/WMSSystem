@@ -1,0 +1,47 @@
+﻿@page
+@model Indotalent.Pages.PurchaseOrders.PurchaseOrderDetailModel
+@{
+    Layout = "~/Pages/Shared/AdminLTE/_Admin.cshtml";
+    var statusMessage = Model.StatusMessage;
+    Model.StatusMessage = string.Empty;
+    ViewData["Module"] = "Purchase";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h3>@Model.PurchaseOrder.No - @Model.PurchaseOrder.BuyFromVendorName</h3>
+        <p>Document Date: @Model.PurchaseOrder.DocumentDate</p>
+        <!-- Add more header displays as needed -->
+        <div id="LinesGrid"></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            showStatusMessage('@statusMessage');
+
+            var linesData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PurchaseOrderLines));
+
+            var grid = new ej.grids.Grid({
+                dataSource: linesData,
+                allowFiltering: true,
+                allowSorting: true,
+                allowPaging: true,
+                pageSettings: { pageSize: 20 },
+                columns: [
+                    { field: 'Type', headerText: 'Type', width: 100 },
+                    { field: 'No', headerText: 'No.', width: 150 },
+                    { field: 'Description', headerText: 'Description', width: 200 },
+                    { field: 'LocationCode', headerText: 'Location Code', width: 120 },
+                    { field: '  ', headerText: 'Quantity', width: 100, textAlign: 'Right' },
+                    { field: 'VATProdPostingGroup', headerText: 'VAT Prod. Posting Group', width: 150 },
+                    { field: 'UnitOfMeasureCode', headerText: 'Unit of Measure Code', width: 150 }
+                    // Add more columns if needed
+                ]
+            });
+
+            grid.appendTo('#LinesGrid');
+        });
+    </script>
+}

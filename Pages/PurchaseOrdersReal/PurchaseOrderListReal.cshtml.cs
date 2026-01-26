@@ -15,10 +15,12 @@ namespace Indotalent.Pages.PurchaseOrders
     public class PurchaseOrderListRealModel : PageModel
     {
         private readonly IHttpClientFactory _httpClientFactory;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public PurchaseOrderListRealModel(IHttpClientFactory httpClientFactory)
+        public PurchaseOrderListRealModel(IHttpClientFactory httpClientFactory, IWebHostEnvironment webHostEnvironment)
         {
             _httpClientFactory = httpClientFactory;
+            _webHostEnvironment = webHostEnvironment;
         }
 
         [TempData]
@@ -38,8 +40,6 @@ namespace Indotalent.Pages.PurchaseOrders
         private async Task LoadPurchaseOrders()
         {
             var client = _httpClientFactory.CreateClient();
-
-            // Set up Basic Authentication
             var credentials = Convert.ToBase64String(Encoding.ASCII.GetBytes("tkv01:Taka@2024"));
             client.DefaultRequestHeaders.Authorization =
                 new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", credentials);
