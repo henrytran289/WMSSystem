@@ -1,4 +1,5 @@
 ﻿using Indotalent.DTOs;
+using Indotalent.Models.DTOs;
 using Microsoft.AspNetCore.OData;
 using Microsoft.AspNetCore.OData.Query.Validator;
 using Microsoft.OData.ModelBuilder;
@@ -33,9 +34,9 @@ namespace Indotalent.Infrastructures.ODatas
             builder.EntitySet<VendorContactDto>("VendorContact");
             builder.EntitySet<VendorContactChildDto>("VendorContactChild");
             builder.EntitySet<TaxDto>("Tax");
-            builder.EntitySet<SalesOrderDto>("SalesOrder");
-            builder.EntitySet<SalesOrderItemChildDto>("SalesOrderItemChild");
-            builder.EntitySet<SalesOrderItemDto>("SalesOrderItem");
+            //builder.EntitySet<SalesOrderDto>("SalesOrder");
+            //builder.EntitySet<SalesOrderItemChildDto>("SalesOrderItemChild");
+            //builder.EntitySet<SalesOrderItemDto>("SalesOrderItem");
             builder.EntitySet<PurchaseOrderDto>("PurchaseOrder");
             builder.EntitySet<PurchaseOrderItemChildDto>("PurchaseOrderItemChild");
             builder.EntitySet<PurchaseOrderItemDto>("PurchaseOrderItem");
@@ -61,6 +62,9 @@ namespace Indotalent.Infrastructures.ODatas
             builder.EntitySet<AdjustmentMinusItemChildDto>("AdjustmentMinusItemChild");
             builder.EntitySet<ScrappingItemChildDto>("ScrappingItemChild");
             builder.EntitySet<StockCountItemChildDto>("StockCountItemChild");
+            var retailTransaction = builder.EntitySet<RetailTransactionDTO>("RetailTransaction");
+
+            retailTransaction.EntityType.HasKey(x => x.TransactionId);
 
             services.AddControllers()
                 .AddOData(options => options.Select().Filter().OrderBy().Expand().Count().SetMaxTop(null)

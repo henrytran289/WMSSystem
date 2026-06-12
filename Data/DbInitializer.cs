@@ -1,7 +1,6 @@
 ﻿using Indotalent.Applications.ApplicationUsers;
 using Indotalent.Applications.Companies;
 using Indotalent.AppSettings;
-using Indotalent.Data.Demo;
 using Indotalent.Data.System;
 using Indotalent.Infrastructures.Countries;
 using Indotalent.Infrastructures.Currencies;
@@ -37,6 +36,7 @@ namespace Indotalent.Data
             var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
             var companyService = services.GetRequiredService<AspNetCompanyService>();
             var applicationUserService = services.GetRequiredService<ApplicationUserService>();
+            var retailTransactionService = services.GetRequiredService<RetailTransactionService>();
 
             var creator = await applicationUserService.GetAll()
                 .Where(x => x.UserName == appConfig.Value.DefaultAdminEmail)
@@ -46,36 +46,8 @@ namespace Indotalent.Data
             await DefaultRole.GenerateAsync(roleManager, appConfig);
             await DefaultUser.GenerateAsync(userManager, appConfig, fileImageService, companyService);
 
-            await DefaultSystemWarehouse.GenerateAsync(services);
+            //await DefaultSystemWarehouse.GenerateAsync(services);
 
-            if (appConfig.Value.IsDemoVersion)
-            {
-                await DemoCustomerGroup.GenerateAsync(services);
-                await DemoCustomerCategory.GenerateAsync(services);
-                await DemoVendorGroup.GenerateAsync(services);
-                await DemoVendorCategory.GenerateAsync(services);
-                await DemoWarehouse.GenerateAsync(services);
-                await DemoCustomer.GenerateAsync(services);
-                await DemoVendor.GenerateAsync(services);
-                await DemoUnitMeasure.GenerateAsync(services);
-                await DemoProductGroup.GenerateAsync(services);
-                await DemoProduct.GenerateAsync(services);
-                await DemoCustomerContact.GenerateAsync(services);
-                await DemoVendorContact.GenerateAsync(services);
-                await DemoTax.GenerateAsync(services);
-                await DemoSalesOrder.GenerateAsync(services);
-                await DemoPurchaseOrder.GenerateAsync(services);
-                await DemoDeliveryOrder.GenerateAsync(services);
-                await DemoGoodsReceive.GenerateAsync(services);
-                await DemoSalesReturn.GenerateAsync(services);
-                await DemoPurchaseReturn.GenerateAsync(services);
-                await DemoTransferOut.GenerateAsync(services);
-                await DemoTransferIn.GenerateAsync(services);
-                await DemoAdjustmentMinus.GenerateAsync(services);
-                await DemoAdjustmentPlus.GenerateAsync(services);
-                await DemoScrapping.GenerateAsync(services);
-                await DemoStockCount.GenerateAsync(services);
-            }
         }
 
         public static DateTime[] GetRandomDays(int year, int month, int count)

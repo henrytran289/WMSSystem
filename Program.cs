@@ -13,7 +13,12 @@ using WkHtmlToPdfDotNet.Contracts;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+var encryptedConn = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+
+var connectionString = ConnectionHelper.Decrypt(encryptedConn);
+
 
 builder.Services
     .AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
@@ -109,6 +114,9 @@ using (var scope = app.Services.CreateScope())
     //}
     await DbInitializer.InitializeAsync(services);
 }
+
+
+
 
 app.UseStaticFiles();
 

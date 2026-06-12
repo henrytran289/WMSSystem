@@ -12,6 +12,5 @@ namespace Indotalent.Models.Entities
         public string? EmailAddress { get; set; }
         public string? Description { get; set; }
         public required int CustomerId { get; set; }
-        public Customer? Customer { get; set; }
     }
 }
