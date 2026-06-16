@@ -285,6 +285,12 @@
                                 <p>Staff Report</p>
                             </a>
                         </li>
+                        <li class="nav-item">
+                            <a asp-page="/Reports/DailySalesReport" class="nav-link @(currentPageFolderName.Equals("DailySalesReport") ? "active" : "")">
+                                <i class="far fa-circle nav-icon"></i>
+                                <p>Daily Report</p>
+                            </a>
+                        </li>
                     </ul>
                 </li>
                 <li class="nav-item @(ViewData["Module"]?.ToString() == "Settings" ? "menu-open" : "")">

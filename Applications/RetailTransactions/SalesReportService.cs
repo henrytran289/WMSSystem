@@ -2,6 +2,7 @@
 using Indotalent.Models.DTOs;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using MWSManagement.Models.DTOs;
 
 namespace Indotalent.Services
 {
@@ -72,5 +73,30 @@ namespace Indotalent.Services
                         (object?)staffKeyword ?? DBNull.Value))
                 .ToListAsync();
         }
+    
+    public async Task<List<DetailTransactionReportDTO>> GetRetailTransactionsAsync(
+            string? transactionId,
+            string? receiptId,
+            string? store,
+            string? terminal,
+            DateTime? startDate,
+            DateTime? endDate,
+            int? type)
+        {
+            var sql = "EXEC [dbo].[sp_GetRetailTransactions] " +
+                      "@TransactionID, @ReceiptID, @Store, @Terminal, @TransDateFrom, @TransDateTo, @Type";
+
+            return await _context.Database
+                .SqlQueryRaw<DetailTransactionReportDTO>(sql,
+                    new SqlParameter("@TransactionID", (object?)transactionId ?? DBNull.Value),
+                    new SqlParameter("@ReceiptID", (object?)receiptId ?? DBNull.Value),
+                    new SqlParameter("@Store", (object?)store ?? DBNull.Value),
+                    new SqlParameter("@Terminal", (object?)terminal ?? DBNull.Value),
+                    new SqlParameter("@TransDateFrom", startDate.HasValue ? startDate.Value.ToString("yyyy-MM-dd") : DBNull.Value),
+                    new SqlParameter("@TransDateTo", endDate.HasValue ? endDate.Value.ToString("yyyy-MM-dd") : DBNull.Value),
+                    new SqlParameter("@Type", (object?)type ?? DBNull.Value))
+                .ToListAsync();
+        }
     }
+
 }

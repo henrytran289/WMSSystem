@@ -15,6 +15,7 @@ using Indotalent.Infrastructures.TimeZones;
 using Indotalent.Services;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
+using MWSManagement.Applications.Lookups;
 
 namespace Indotalent
 {
@@ -38,6 +39,7 @@ namespace Indotalent
             services.AddScoped<AdjustmentMinusService>();
             services.AddScoped<RetailTransactionService>();
             services.AddScoped<SalesReportService>();
+            services.AddScoped<LookupService>();
             return services;
         }
     }
